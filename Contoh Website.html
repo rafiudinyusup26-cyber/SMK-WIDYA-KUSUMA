@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Widya Kusuma - Sekolah Teknologi Terdepan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .gradient-bg { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .tech-pattern { 
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 2px, transparent 2px);
+            background-size: 60px 60px;
+            animation: patternMove 20s linear infinite;
+        }
+        
+        @keyframes patternMove {
+            0% { background-position: 0 0, 30px 30px; }
+            100% { background-position: 60px 60px, 90px 90px; }
+        }
+        
+        .card-hover { 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card-hover:hover::before {
+            left: 100%;
+        }
+        
+        .card-hover:hover { 
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .nav-active { 
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-ring {
+            animation: pulseRing 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        
+        @keyframes pulseRing {
+            0% { transform: scale(0.8); opacity: 1; }
+            80%, 100% { transform: scale(1.2); opacity: 0; }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid rgba(255,255,255,0.75);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: rgba(255,255,255,0.75); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        
+        .slide-in-up {
+            animation: slideInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        @keyframes slideInLeft {
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInRight {
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .progress-bar {
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+        
+        .modal {
+            backdrop-filter: blur(10px);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .parallax {
+            transform: translateZ(0);
+            will-change: transform;
+        }
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(102, 126, 234, 0.5); }
+            to { box-shadow: 0 0 30px rgba(102, 126, 234, 0.8); }
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 overflow-x-hidden">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-gradient-to-br from-slate-900 to-blue-900 flex items-center justify-center z-50">
+        <div class="text-center text-white">
+            <div class="w-16 h-16 border-4 border-white border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <h2 class="text-2xl font-bold mb-2">SMK WIDYA KUSUMA</h2>
+            <p class="loading-dots">Memuat</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="gradient-bg tech-pattern fixed w-full z-40 shadow-lg backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3 floating">
+                    <div class="relative">
+                        <div class="w-10 h-10 bg-blue-800 rounded-lg flex items-center justify-center glow">
+                            <svg class="w-6 h-6 text-blue-200" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="absolute inset-0 w-10 h-10 bg-gray-700 rounded-lg pulse-ring"></div>
+                    </div>
+                    <div>
+                        <h1 class="text-blue-100 font-bold text-xl">SMK WIDYA KUSUMA</h1>
+                        <p class="text-blue-200 text-sm">Sekolah Teknologi Terdepan</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#beranda" class="nav-link text-blue-200 hover:text-blue-400 px-3 py-2 rounded-lg transition-all duration-300 hover:scale-105">Beranda</a>
+                    <a href="#profil" class="nav-link text-blue-200 hover:text-blue-400 px-3 py-2 rounded-lg transition-all duration-300 hover:scale-105">Profil</a>
+                    <a href="#guru" class="nav-link text-blue-200 hover:text-blue-400 px-3 py-2 rounded-lg transition-all duration-300 hover:scale-105">Guru</a>
+                    <a href="#ekstrakurikuler" class="nav-link text-blue-200 hover:text-blue-400 px-3 py-2 rounded-lg transition-all duration-300 hover:scale-105">Ekstrakurikuler</a>
+                    <a href="#kegiatan" class="nav-link text-blue-200 hover:text-blue-400 px-3 py-2 rounded-lg transition-all duration-300 hover:scale-105">Kegiatan</a>
+                    <a href="#kontak" class="nav-link text-blue-200 hover:text-blue-400 px-3 py-2 rounded-lg transition-all duration-300 hover:scale-105">Kontak</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-white hover:scale-110 transition-transform">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-blue-900 bg-opacity-95 backdrop-blur-md">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#beranda" class="block text-blue-200 hover:text-blue-400 py-2 transition-colors">Beranda</a>
+                <a href="#profil" class="block text-blue-200 hover:text-blue-400 py-2 transition-colors">Profil</a>
+                <a href="#guru" class="block text-blue-200 hover:text-blue-400 py-2 transition-colors">Guru</a>
+                <a href="#ekstrakurikuler" class="block text-blue-200 hover:text-blue-400 py-2 transition-colors">Ekstrakurikuler</a>
+                <a href="#kegiatan" class="block text-blue-200 hover:text-blue-400 py-2 transition-colors">Kegiatan</a>
+                <a href="#kontak" class="block text-blue-200 hover:text-blue-400 py-2 transition-colors">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="gradient-bg tech-pattern pt-20 pb-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 slide-in-up">
+                    SMK WIDYA KUSUMA
+                </h1>
+                <div class="typewriter text-xl md:text-2xl text-blue-200 mb-8 max-w-3xl mx-auto">
+                    Membangun Generasi Teknologi Masa Depan
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center slide-in-up" style="animation-delay: 0.5s;">
+                    <button id="daftar-btn" class="bg-blue-800 text-blue-100 px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                        Daftar Sekarang
+                    </button>
+                    <button id="info-btn" class="border-2 border-blue-300 text-blue-300 px-8 py-3 rounded-lg font-semibold hover:bg-blue-300 hover:text-blue-900 transition-all duration-300 hover:scale-105">
+                        Pelajari Lebih Lanjut
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-white bg-opacity-10 rounded-full floating" style="animation-delay: 0s;"></div>
+        <div class="absolute top-40 right-20 w-16 h-16 bg-white bg-opacity-10 rounded-full floating" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-white bg-opacity-10 rounded-full floating" style="animation-delay: 2s;"></div>
+    </section>
+
+    <!-- Profil Section -->
+    <section id="profil" class="py-16 bg-slate-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-100 mb-4 slide-in-up">Profil Sekolah</h2>
+                <p class="text-lg text-blue-200 max-w-2xl mx-auto slide-in-up" style="animation-delay: 0.2s;">
+                    SMK Widya Kusuma adalah sekolah menengah kejuruan yang fokus pada teknologi dan inovasi
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-gradient-to-br from-blue-800 to-blue-700 p-8 rounded-xl slide-in-left">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4 floating">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-100 mb-3">Visi</h3>
+                    <p class="text-blue-200">Menjadi SMK unggulan yang menghasilkan lulusan berkarakter, kompeten, dan siap kerja di era digital</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-blue-800 to-blue-700 p-8 rounded-xl slide-in-up" style="animation-delay: 0.2s;">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4 floating" style="animation-delay: 1s;">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-100 mb-3">Misi</h3>
+                    <p class="text-blue-200">Menyelenggarakan pendidikan kejuruan berkualitas dengan teknologi terkini dan kemitraan industri</p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-blue-800 to-blue-700 p-8 rounded-xl slide-in-right">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4 floating" style="animation-delay: 2s;">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-100 mb-3">Program Keahlian</h3>
+                    <p class="text-blue-200">Teknik Jaringan Komputer & Telekomunikasi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guru Section -->
+    <section id="guru" class="py-16 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-100 mb-4 slide-in-up">Struktur Guru & Tenaga Kependidikan</h2>
+                <p class="text-lg text-blue-200 max-w-2xl mx-auto slide-in-up" style="animation-delay: 0.2s;">
+                    Tim pengajar profesional dan berpengalaman di bidang teknologi
+                </p>
+            </div>
+
+            <!-- Kepala Sekolah -->
+            <div class="mb-12">
+                <div class="bg-blue-800 rounded-xl shadow-lg p-8 max-w-md mx-auto card-hover slide-in-up">
+                    <div class="text-center">
+                        <div class="relative mx-auto mb-4">
+                            <div class="w-24 h-24 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full flex items-center justify-center floating">
+                                <span class="text-white text-2xl font-bold">DH</span>
+                            </div>
+                            <div class="absolute inset-0 w-24 h-24 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full pulse-ring"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-100">Sinta Pernanda,S.Pd</h3>
+                        <p class="text-blue-200 font-semibold mb-2">Kepala Sekolah</p>
+                        <p class="text-blue-300 text-sm">S1 Pendidikan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wakil Kepala Sekolah -->
+            <div class="grid md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-blue-700 rounded-xl shadow-lg p-6 card-hover slide-in-left">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full mx-auto mb-3 flex items-center justify-center floating">
+                            <span class="text-white font-bold">SW</span>
+                        </div>
+                        <h4 class="font-semibold text-blue-100">Sri Murwati, S.Pd</h4>
+                        <p class="text-blue-200 text-sm font-medium">Waka Kurikulum</p>
+                    </div>
+                </div>
+                <div class="bg-blue-700 rounded-xl shadow-lg p-6 card-hover slide-in-up" style="animation-delay: 0.1s;">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full mx-auto mb-3 flex items-center justify-center floating" style="animation-delay: 1s;">
+                            <span class="text-white font-bold">AB</span>
+                        </div>
+                        <h4 class="font-semibold text-blue-100">Siti Rochimah, S.Pd</h4>
+                        <p class="text-blue-200 text-sm font-medium">Waka Kesiswaan</p>
+                    </div>
+                </div>
+                <div class="bg-blue-700 rounded-xl shadow-lg p-6 card-hover slide-in-up" style="animation-delay: 0.2s;">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full mx-auto mb-3 flex items-center justify-center floating" style="animation-delay: 2s;">
+                            <span class="text-white font-bold">LS</span>
+                        </div>
+                        <h4 class="font-semibold text-blue-100">KOSONG</h4>
+                        <p class="text-blue-200 text-sm font-medium">Waka Sarana</p>
+                    </div>
+                </div>
+                <div class="bg-blue-700 rounded-xl shadow-lg p-6 card-hover slide-in-right">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full mx-auto mb-3 flex items-center justify-center floating" style="animation-delay: 3s;">
+                            <span class="text-white font-bold">RH</span>
+                        </div>
+                        <h4 class="font-semibold text-blue-100">KOSONG</h4>
+                        <p class="text-blue-200 text-sm font-medium">Waka Humas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guru Mata Pelajaran -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center slide-in-up">Guru Mata Pelajaran</h3>
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6" id="guru-grid">
+                    <!-- Guru cards will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ekstrakurikuler Section -->
+    <section id="ekstrakurikuler" class="py-16 bg-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-100 mb-4 slide-in-up">Ekstrakurikuler</h2>
+                <p class="text-lg text-blue-200 max-w-2xl mx-auto slide-in-up" style="animation-delay: 0.2s;">
+                    Berbagai kegiatan ekstrakurikuler untuk mengembangkan bakat dan minat siswa
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="ekskul-grid">
+                <!-- Ekstrakurikuler cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Kegiatan Section -->
+    <section id="kegiatan" class="py-16 bg-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-100 mb-4 slide-in-up">Kegiatan & Prestasi</h2>
+                <p class="text-lg text-blue-200 max-w-2xl mx-auto slide-in-up" style="animation-delay: 0.2s;">
+                    Berbagai kegiatan dan prestasi yang telah diraih siswa SMK Widya Kusuma
+                </p>
+            </div>
+
+            <!-- Foto Kegiatan -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" id="kegiatan-grid">
+                <!-- Kegiatan cards will be populated by JavaScript -->
+            </div>
+
+            <!-- Statistik Prestasi -->
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="bg-blue-800 rounded-xl shadow-lg p-6 text-center card-hover slide-in-up">
+                    <div class="text-3xl font-bold text-blue-200 mb-2 counter" data-target="150">0</div>
+                    <p class="text-blue-300">Prestasi Diraih</p>
+                    <div class="w-full bg-blue-900 rounded-full h-2 mt-3">
+                        <div class="bg-blue-400 h-2 rounded-full progress-bar" data-width="100"></div>
+                    </div>
+                </div>
+                <div class="bg-blue-800 rounded-xl shadow-lg p-6 text-center card-hover slide-in-up" style="animation-delay: 0.1s;">
+                    <div class="text-3xl font-bold text-blue-200 mb-2 counter" data-target="95">0</div>
+                    <p class="text-blue-300">Tingkat Kelulusan (%)</p>
+                    <div class="w-full bg-blue-900 rounded-full h-2 mt-3">
+                        <div class="bg-blue-400 h-2 rounded-full progress-bar" data-width="95"></div>
+                    </div>
+                </div>
+                <div class="bg-blue-800 rounded-xl shadow-lg p-6 text-center card-hover slide-in-up" style="animation-delay: 0.2s;">
+                    <div class="text-3xl font-bold text-blue-200 mb-2 counter" data-target="80">0</div>
+                    <p class="text-blue-300">Siswa Bekerja (%)</p>
+                    <div class="w-full bg-blue-900 rounded-full h-2 mt-3">
+                        <div class="bg-blue-400 h-2 rounded-full progress-bar" data-width="80"></div>
+                    </div>
+                </div>
+                <div class="bg-blue-800 rounded-xl shadow-lg p-6 text-center card-hover slide-in-up" style="animation-delay: 0.3s;">
+                    <div class="text-3xl font-bold text-blue-200 mb-2 counter" data-target="25">0</div>
+                    <p class="text-blue-300">Mitra Industri</p>
+                    <div class="w-full bg-blue-900 rounded-full h-2 mt-3">
+                        <div class="bg-blue-400 h-2 rounded-full progress-bar" data-width="100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="kontak" class="py-16 bg-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-100 mb-4 slide-in-up">Hubungi Kami</h2>
+                <p class="text-lg text-blue-200 max-w-2xl mx-auto slide-in-up" style="animation-delay: 0.2s;">
+                    Tertarik bergabung dengan SMK Widya Kusuma? Hubungi kami untuk informasi lebih lanjut
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="slide-in-left">
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4 card-hover p-4 rounded-lg bg-blue-800">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 floating">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-blue-100">Alamat</h3>
+                                <p class="text-blue-200">Jl. Thata Hijau Raya<br>Kab. Bogor, Jawa Barat 40123</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 card-hover p-4 rounded-lg bg-blue-800">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 floating" style="animation-delay: 1s;">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-blue-100">Telepon</h3>
+                                <p class="text-blue-200">(022) 1234-5678<br>(022) 8765-4321</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 card-hover p-4 rounded-lg bg-blue-800">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 floating" style="animation-delay: 2s;">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-blue-100">Email</h3>
+                                <p class="text-blue-200">info@smkwidyakusuma.sch.id<br>admin@smkwidyakusuma.sch.id</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-blue-800 rounded-xl p-8 slide-in-right">
+                    <h3 class="text-xl font-semibold text-blue-100 mb-6">Formulir Kontak Demo</h3>
+                    <form class="space-y-4" id="contact-form">
+                        <div>
+                            <label class="block text-sm font-medium text-blue-200 mb-2">Nama Lengkap</label>
+                            <input type="text" class="w-full px-4 py-2 border border-blue-600 bg-blue-700 text-blue-100 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-300 placeholder-blue-300" placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-blue-200 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-2 border border-blue-600 bg-blue-700 text-blue-100 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-300 placeholder-blue-300" placeholder="Masukkan email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-blue-200 mb-2">Pesan</label>
+                            <textarea rows="4" class="w-full px-4 py-2 border border-blue-600 bg-blue-700 text-blue-100 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-300 placeholder-blue-300" placeholder="Tulis pesan Anda"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-500 transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                            Kirim Pesan (Demo)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg tech-pattern text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="slide-in-up">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center floating">
+                            <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">SMK Widya Kusuma</h3>
+                            <p class="text-blue-100 text-sm">Sekolah Teknologi Terdepan</p>
+                        </div>
+                    </div>
+                    <p class="text-blue-100 text-sm">Membangun generasi teknologi masa depan dengan pendidikan berkualitas dan inovasi terdepan.</p>
+                </div>
+                <div class="slide-in-up" style="animation-delay: 0.1s;">
+                    <h4 class="font-semibold text-lg mb-4">Program Keahlian</h4>
+                    <ul class="space-y-2 text-blue-100 text-sm">
+                        <li class="hover:text-white transition-colors cursor-pointer">Teknik Komputer & Jaringan</li>
+                        <li class="hover:text-white transition-colors cursor-pointer">Rekayasa Perangkat Lunak</li>
+                        <li class="hover:text-white transition-colors cursor-pointer">Multimedia</li>
+                        <li class="hover:text-white transition-colors cursor-pointer">Teknik Elektronika</li>
+                    </ul>
+                </div>
+                <div class="slide-in-up" style="animation-delay: 0.2s;">
+                    <h4 class="font-semibold text-lg mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2 text-blue-100 text-sm">
+                        <li><a href="#profil" class="hover:text-white transition-colors">Profil Sekolah</a></li>
+                        <li><a href="#guru" class="hover:text-white transition-colors">Guru & Staff</a></li>
+                        <li><a href="#ekstrakurikuler" class="hover:text-white transition-colors">Ekstrakurikuler</a></li>
+                        <li><a href="#kegiatan" class="hover:text-white transition-colors">Kegiatan</a></li>
+                    </ul>
+                </div>
+                <div class="slide-in-up" style="animation-delay: 0.3s;">
+                    <h4 class="font-semibold text-lg mb-4">Ikuti Kami</h4>
+                    <div class="flex space-x-3">
+                        <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center hover:bg-blue-400 transition-all duration-300 cursor-pointer hover:scale-110">
+                            <span class="text-xs font-bold">f</span>
+                        </div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-lg flex items-center justify-center hover:bg-blue-300 transition-all duration-300 cursor-pointer hover:scale-110">
+                            <span class="text-xs font-bold">t</span>
+                        </div>
+                        <div class="w-8 h-8 bg-pink-500 rounded-lg flex items-center justify-center hover:bg-pink-400 transition-all duration-300 cursor-pointer hover:scale-110">
+                            <span class="text-xs font-bold">ig</span>
+                        </div>
+                        <div class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center hover:bg-red-400 transition-all duration-300 cursor-pointer hover:scale-110">
+                            <span class="text-xs font-bold">yt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-400 mt-8 pt-8 text-center">
+                <p class="text-blue-100 text-sm">&copy; 2024 SMK Widya Kusuma. Semua hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 modal">
+        <div class="bg-blue-800 rounded-xl p-8 max-w-md mx-4 border border-blue-600">
+            <h3 class="text-xl font-bold text-blue-100 mb-4" id="modal-title">Informasi</h3>
+            <p class="text-blue-200 mb-6" id="modal-content">Ini adalah demo website SMK Widya Kusuma.</p>
+            <button id="modal-close" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-500 transition-colors">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 hover:scale-110 opacity-0 pointer-events-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <script>
+        // Data untuk guru
+        const guruData = [
+            { nama: "Maurina", bidang: "Produktif", color: "blue", initial: "DS" },
+            { nama: "Sindy Sintia", bidang: "Produktif", color: "green", initial: "MF" },
+            { nama: "Erwin Gandasaputra", bidang: "Produktif", color: "purple", initial: "AP" },
+            { nama: "Yusuf Bahtiar", bidang: "Produktif", color: "orange", initial: "NR" },
+            { nama: "Satria Nur Alamsyah", bidang: "Produktif", color: "red", initial: "BW" },
+            { nama: "Sri Murwati", bidang: "Bahasa Indonesia", color: "teal", initial: "SF" },
+            { nama: "Susmiyati", bidang: "Matematika", color: "indigo", initial: "JK" },
+            { nama: "Dewi Melur", bidang: "Bahasa Inggris", color: "pink", initial: "ER" }
+        ];
+
+        // Data untuk ekstrakurikuler
+        const ekskulData = [
+            {
+                nama: "Robotika",
+                deskripsi: "Belajar merancang dan memprogram robot untuk kompetisi nasional dan internasional",
+                jadwal: "Senin & Rabu, 15:30-17:00",
+                color: "blue",
+                icon: "M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
+            },
+            {
+                nama: "Programming Club",
+                deskripsi: "Komunitas programmer muda untuk berbagi ilmu dan mengikuti kompetisi coding",
+                jadwal: "Selasa & Kamis, 15:30-17:00",
+                color: "green",
+                icon: "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+            },
+            {
+                nama: "Digital Art & Design",
+                deskripsi: "Mengembangkan kreativitas dalam desain grafis, animasi, dan konten digital",
+                jadwal: "Rabu & Jumat, 15:30-17:00",
+                color: "purple",
+                icon: "M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+            },
+            {
+                nama: "Band & Musik Digital",
+                deskripsi: "Berkreasi dengan musik menggunakan teknologi digital dan software musik",
+                jadwal: "Senin & Kamis, 15:30-17:00",
+                color: "orange",
+                icon: "M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"
+            },
+            {
+                nama: "Cyber Security Club",
+                deskripsi: "Mempelajari keamanan siber dan ethical hacking untuk melindungi sistem digital",
+                jadwal: "Selasa & Jumat, 15:30-17:00",
+                color: "teal",
+                icon: "M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"
+            },
+            {
+                nama: "Broadcasting & Media",
+                deskripsi: "Produksi konten video, podcast, dan media digital untuk berbagai platform",
+                jadwal: "Rabu & Sabtu, 15:30-17:00",
+                color: "pink",
+                icon: "M2 6a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"
+            }
+        ];
+
+        // Data untuk kegiatan
+        const kegiatanData = [
+            {
+                judul: "Juara 1 Robotika Nasional",
+                deskripsi: "Tim robotika SMK Widya Kusuma meraih juara 1 dalam kompetisi robotika tingkat nasional 2024",
+                tanggal: "Maret 2024",
+                color: "blue",
+                icon: "M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z",
+                kategori: "Kompetisi Robotika"
+            },
+            {
+                judul: "Best Innovation Award",
+                deskripsi: "Aplikasi mobile untuk UMKM karya siswa meraih penghargaan inovasi terbaik",
+                tanggal: "Februari 2024",
+                color: "green",
+                icon: "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z",
+                kategori: "Hackathon"
+            },
+            {
+                judul: "Juara 2 Desain Grafis",
+                deskripsi: "Karya desain poster digital siswa meraih juara 2 tingkat provinsi",
+                tanggal: "Januari 2024",
+                color: "purple",
+                icon: "M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z",
+                kategori: "Design Competition"
+            },
+            {
+                judul: "Seminar Teknologi AI",
+                deskripsi: "Menghadirkan praktisi industri untuk berbagi pengetahuan tentang AI dan Machine Learning",
+                tanggal: "April 2024",
+                color: "orange",
+                icon: "M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z",
+                kategori: "Tech Talk"
+            },
+            {
+                judul: "Sertifikasi Internasional",
+                deskripsi: "50 siswa berhasil meraih sertifikasi internasional di bidang IT dan networking",
+                tanggal: "Mei 2024",
+                color: "teal",
+                icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
+                kategori: "Sertifikasi"
+            },
+            {
+                judul: "Film Pendek Terbaik",
+                deskripsi: "Karya film pendek siswa menjadi juara dalam festival film pelajar tingkat nasional",
+                tanggal: "Juni 2024",
+                color: "pink",
+                icon: "M2 6a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z",
+                kategori: "Media Production"
+            }
+        ];
+
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loading-screen').style.display = 'none';
+                }, 500);
+            }, 2000);
+        });
+
+        // Populate guru grid
+        function populateGuruGrid() {
+            const guruGrid = document.getElementById('guru-grid');
+            guruData.forEach((guru, index) => {
+                const delay = index * 0.1;
+                guruGrid.innerHTML += `
+                    <div class="bg-blue-700 rounded-lg shadow-md p-4 card-hover slide-in-up" style="animation-delay: ${delay}s;">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full mx-auto mb-2 flex items-center justify-center floating" style="animation-delay: ${index * 0.5}s;">
+                                <span class="text-white text-sm font-bold">${guru.initial}</span>
+                            </div>
+                            <h5 class="font-medium text-blue-100">${guru.nama}</h5>
+                            <p class="text-blue-200 text-xs">${guru.bidang}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Populate ekstrakurikuler grid
+        function populateEkskulGrid() {
+            const ekskulGrid = document.getElementById('ekskul-grid');
+            ekskulData.forEach((ekskul, index) => {
+                const delay = index * 0.1;
+                ekskulGrid.innerHTML += `
+                    <div class="card-hover bg-gradient-to-br from-blue-800 to-blue-700 rounded-xl p-6 slide-in-up" style="animation-delay: ${delay}s;">
+                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4 floating" style="animation-delay: ${index * 0.5}s;">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="${ekskul.icon}"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-100 mb-3">${ekskul.nama}</h3>
+                        <p class="text-blue-200 mb-4">${ekskul.deskripsi}</p>
+                        <div class="flex items-center text-sm text-blue-300">
+                            <span>📅 ${ekskul.jadwal}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Populate kegiatan grid
+        function populateKegiatanGrid() {
+            const kegiatanGrid = document.getElementById('kegiatan-grid');
+            kegiatanData.forEach((kegiatan, index) => {
+                const delay = index * 0.1;
+                kegiatanGrid.innerHTML += `
+                    <div class="card-hover bg-blue-800 rounded-xl shadow-lg overflow-hidden slide-in-up" style="animation-delay: ${delay}s;">
+                        <div class="h-48 bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <svg class="w-16 h-16 mx-auto mb-2 floating" style="animation-delay: ${index * 0.5}s;" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="${kegiatan.icon}"/>
+                                </svg>
+                                <p class="text-sm">${kegiatan.kategori}</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-blue-100 mb-2">${kegiatan.judul}</h3>
+                            <p class="text-blue-200 text-sm mb-3">${kegiatan.deskripsi}</p>
+                            <span class="text-blue-300 text-xs font-medium">📅 ${kegiatan.tanggal}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Initialize content
+        document.addEventListener('DOMContentLoaded', () => {
+            populateGuruGrid();
+            populateEkskulGrid();
+            populateKegiatanGrid();
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('nav-active');
+                }
+            });
+
+            // Back to top button
+            const backToTop = document.getElementById('back-to-top');
+            if (window.scrollY > 300) {
+                backToTop.style.opacity = '1';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+
+        // Back to top functionality
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe animated elements
+        setTimeout(() => {
+            document.querySelectorAll('.slide-in-left, .slide-in-right, .slide-in-up').forEach(el => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+        }, 100);
+
+        // Counter animation
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current);
+            }, 20);
+        }
+
+        // Progress bar animation
+        function animateProgressBar(element, width) {
+            setTimeout(() => {
+                element.style.width = width + '%';
+            }, 500);
+        }
+
+        // Observe counters and progress bars
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target.querySelector('.counter');
+                    const progressBar = entry.target.querySelector('.progress-bar');
+                    
+                    if (counter) {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        animateCounter(counter, target);
+                    }
+                    
+                    if (progressBar) {
+                        const width = parseInt(progressBar.getAttribute('data-width'));
+                        animateProgressBar(progressBar, width);
+                    }
+                    
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        setTimeout(() => {
+            document.querySelectorAll('.counter').forEach(counter => {
+                counterObserver.observe(counter.closest('.card-hover'));
+            });
+        }, 100);
+
+        // Modal functionality
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+        const modalClose = document.getElementById('modal-close');
+
+        function showModal(title, content) {
+            modalTitle.textContent = title;
+            modalContent.textContent = content;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        modalClose.addEventListener('click', hideModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) hideModal();
+        });
+
+        // Button event listeners
+        document.getElementById('daftar-btn').addEventListener('click', () => {
+            showModal('Pendaftaran', 'Untuk informasi pendaftaran, silakan hubungi kontak yang tersedia di bagian bawah website ini.');
+        });
+
+        document.getElementById('info-btn').addEventListener('click', () => {
+            showModal('Informasi Sekolah', 'SMK Widya Kusuma adalah sekolah teknologi terdepan yang siap mempersiapkan siswa untuk masa depan digital.');
+        });
+
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showModal('Pesan Terkirim', 'Demo: Formulir ini hanya untuk tampilan. Untuk mengirim pesan sesungguhnya, silakan hubungi kontak yang tersedia.');
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax');
+            
+            parallaxElements.forEach(element => {
+                const speed = element.dataset.speed || 0.5;
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                hideModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96e0a559b7726cf6',t:'MTc1NTAwODc2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
